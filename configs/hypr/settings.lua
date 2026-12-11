@@ -13,12 +13,15 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("fcitx5 -d")
   hl.exec_cmd("emacs --daemon")
   hl.exec_cmd("dms run")
+  if Hyprbars then
+    hl.plugin.load(Hyprbars)
+  end
 end)
 
 hl.config({
   general = {
-    gaps_in = gaps_in,
-    gaps_out = gaps_out,
+    gaps_in = GapsIn,
+    gaps_out = GapsOut,
     border_size = 2,
     resize_on_border = false,
     allow_tearing = true,
@@ -76,5 +79,14 @@ hl.config({
   ecosystem = {
     no_donation_nag = true,
     no_update_news = true,
+  },
+  plugin = {
+    hyprbars = {
+      enabled = true,
+      bar_height = 20,
+      bar_color = Color_background,
+      ["col.text"] = Color_primary,
+      --hyprbars.button = rgb(ff4040), 10, 󰖭, hyprctl dispatch killactive
+    },
   },
 })

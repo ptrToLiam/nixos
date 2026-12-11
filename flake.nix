@@ -6,11 +6,15 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
 
     dms = {
-      url = "github:AvengeMedia/DankMaterialShell";
+      url = "github:duxlabs-dev/dux-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dank-greeter = {
-      url = "github:AvengeMedia/dank-greeter";
+    dgreeter = {
+      url = "github:duxlabs-dev/dux-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dfiles = {
+      url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     focus-editor = {
@@ -24,6 +28,11 @@
     hyprland = {
       url = "github:hyprwm/Hyprland";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    hyprland-plugins = {
+      url = "github:hyprwm/hyprland-plugins";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.hyprland.follows = "hyprland";
     };
     hyprpwcenter = {
       url = "github:hyprwm/hyprpwcenter";
@@ -45,7 +54,8 @@
             (final: prev: {
               ark = inputs.lmpkgs.packages.${system}.ark;
               ark-cli = inputs.lmpkgs.packages.${system}.ark-cli;
-              dank-greeter = inputs.dank-greeter.nixosModules.default;
+              dgreeter = inputs.dank-greeter.nixosModules.default;
+              dux-files = inputs.dfiles.nixosModules.default;
               fred = inputs.lmpkgs.packages.${system}.fred;
               focus = inputs.focus-editor.packages.${system}.focus-nightly;
               hyprland = inputs.hyprland.packages.${system}.hyprland;
@@ -67,7 +77,6 @@
         darp8 = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; cfg = defaultCfg; };
           modules = [
-            hyprland.nixosModules.default
             ./hosts/darp8/configuration.nix
             { nixpkgs.pkgs = pkgs; }
           ];
@@ -75,7 +84,6 @@
         desktop = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; cfg = defaultCfg; };
           modules = [
-            hyprland.nixosModules.default
             ./hosts/desktop/configuration.nix
             { nixpkgs.pkgs = pkgs; }
           ];

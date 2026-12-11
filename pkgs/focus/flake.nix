@@ -104,6 +104,8 @@
       #   3. Insert an attr below. Put the newest rev first / set latestNightly.
       # ---------------------------------------------------------------------------
       nightlyIndex = {
+        "bfa9e4a" = { date = "2026-12-07";
+                      hash = "sha256-ozZFn7rNJskHJ1Nz24Pr06B8DlTKVi6YOJ7onErB7eM="; };
         "7f9a242" = { date = "2026-08-29";
                       hash = "sha256-U7yr6Uu2VpmAv6mUx/uh5XZeCNsWrD9NmPonEMokG0Y="; };
         "c602004" = { date = "2026-08-19";
@@ -116,7 +118,7 @@
                       hash = "sha256-ZcMrFBJr17PINCkNVHYkaXKPvQ0ikipzyo+J/9M4G/w="; };
       };
 
-      latestNightly = "7f9a242";
+      latestNightly = "bfa9e4a";
 
       nightlyUrl = rev:
         "https://ileonte.dev/focus-builds/Linux/nightly/x86_64/focus-linux-nightly-${rev}";

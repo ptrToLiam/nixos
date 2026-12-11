@@ -36,7 +36,8 @@ in
       outOfStoreSymlink = true;
       recursive = false;
     };
-    ".config/DankMaterialShell" = {
+# was: ".config/DankMaterialShell", now:
+    ".config/dms" = {
       source = ../../configs/dms-darp8;
       outOfStoreSymlink = true;
       recursive = true;

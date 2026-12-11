@@ -1,9 +1,17 @@
 { cfg, config, lib, pkgs, inputs, ... }:
+let
+  hyprPluginPkgs = 
+    inputs.hyprland-plugins.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
+  # this module needs to be disabled to avoid collision with the flake's config
+  disabledModules = [ "programs/dux-files.nix" ];
+  
   imports = [
     # inputs.dms.nixosModules.greeter
     inputs.dms.nixosModules.dank-material-shell
-    inputs.dank-greeter.nixosModules.default
+    inputs.dgreeter.nixosModules.default
+    inputs.dfiles.nixosModules.dux-files
     inputs.nix-flatpak.nixosModules.nix-flatpak
     ./flatpak.nix
   ];
@@ -130,6 +138,15 @@
       configHome = "/home/liamm";
     };
 
+    dux-files = {
+      # enable = true;
+      portal = {
+        enable = true;
+        preferred = true;
+        desktop = "hyprland";
+      };
+    };
+
     gamemode = {
       enable = true;
       enableRenice = true;
@@ -164,11 +181,23 @@
       portalPackage = inputs.hyprland.packages.${pkgs.system}.xdg-desktop-portal-hyprland;
       xwayland.enable = true;
       withUWSM = true;
-      plugins = [ ];
+      # plugins = [
+      #   inputs.hyprland-plugins.packages.${pkgs.system}.hyprbars
+      # ];
     };
 
     dank-material-shell = {
       enable = true;
+
+      systemd = {
+        enable = true;
+        restartIfChanged = true;
+      };
+      enableSystemMonitoring = true;
+      enableVPN = true;
+      enableDynamicTheming = true;
+      # enableAudioWavelength = true;
+      enableCalendarEvents = true;
     };
 
     gnupg.agent = {
@@ -200,6 +229,7 @@
     ghostty
     glib
     gnome-keyring
+    hyprPluginPkgs.hyprbars
     libdrm
     libnotify
     mesa
@@ -220,6 +250,7 @@
     GIT_EDITOR = "nvim";
     NIX_SHELL_PRESERVE_PROMPT = "1";
     NIX_CONFIG_DIR = "/home/liamm/nixos";
+    HYPRBARS_PATH = "${inputs.hyprland-plugins.packages.${pkgs.system}.hyprbars}/lib/libhyprbars.so";
   };
 
   zramSwap = {

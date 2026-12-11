@@ -9,79 +9,79 @@ end
 
 local keybinds = {
   bind({ "ALT", "SHIFT", "Return" }, hl.dsp.exec_cmd("foot")),
-  bind({ mainMod, "SHIFT", "S" },    hl.dsp.exec_cmd(launch_signal)),
-  bind({ mainMod, "SHIFT", "D" },    hl.dsp.exec_cmd(discord)),
-  bind({ mainMod, "SHIFT", "E" },    hl.dsp.exec_cmd("emacs -c -a 'emacs'")),
-  bind({ mainMod, "SHIFT", "F" },    hl.dsp.exec_cmd("focus")),
+  bind({ MainMod, "SHIFT", "S" },    hl.dsp.exec_cmd(launch_signal)),
+  bind({ MainMod, "SHIFT", "D" },    hl.dsp.exec_cmd(Discord)),
+  bind({ MainMod, "SHIFT", "E" },    hl.dsp.exec_cmd("emacs -c -a 'emacs'")),
+  bind({ MainMod, "SHIFT", "F" },    hl.dsp.exec_cmd("focus")),
   bind({ "ALT", "Return" },          hl.dsp.exec_cmd("ghostty")),
-  bind({ mainMod, "P" },             hl.dsp.exec_cmd(colorpick)),
-  bind({ mainMod, "S" },             hl.dsp.exec_cmd("spotify")),
-  bind({ mainMod, "E" },             hl.dsp.exec_cmd("thunar")),
+  bind({ MainMod, "P" },             hl.dsp.exec_cmd(Colorpick)),
+  bind({ MainMod, "S" },             hl.dsp.exec_cmd("spotify")),
+  bind({ MainMod, "E" },             hl.dsp.exec_cmd("thunar")),
 }
 for _, b in ipairs(keybinds) do
   hl.bind(b.mod, b.cmd)
 end
 
-hl.bind("Print",                   hl.dsp.exec_cmd(screenshot_area))
-hl.bind("SHIFT + Print",           hl.dsp.exec_cmd(screenshot))
-hl.bind(mainMod .. " + Space",     hl.dsp.exec_cmd(dms("spotlight toggle")))
-hl.bind(mainMod .. " + X",         hl.dsp.exec_cmd(dms("powermenu toggle")))
-hl.bind(mainMod .. " + M",         hl.dsp.exec_cmd(dms("processlist toggle")))
-hl.bind(mainMod .. " + I",         hl.dsp.exec_cmd(dms("settings toggle")))
-hl.bind(mainMod .. " + V",         hl.dsp.exec_cmd(dms("clipboard toggle")))
-hl.bind(mainMod .. " + CTRL + P",  hl.dsp.exec_cmd(dms("notepad toggle")))
-hl.bind(mainMod .. " + CTRL + C",  hl.dsp.exec_cmd(dms("control-center toggle")))
-hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd(dms("notifications toggle")))
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(dms("night toggle")))
-hl.bind(mainMod .. " + CTRL + B",  hl.dsp.exec_cmd(dms("bar toggle")))
-hl.bind(mainMod .. " + CTRL + Q",  hl.dsp.exec_cmd(lock))
+hl.bind("Print",                   hl.dsp.exec_cmd(ScreenshotArea))
+hl.bind("SHIFT + Print",           hl.dsp.exec_cmd(Screenshot))
+hl.bind(MainMod .. " + Space",     hl.dsp.exec_cmd(dms("spotlight toggle")))
+hl.bind(MainMod .. " + X",         hl.dsp.exec_cmd(dms("powermenu toggle")))
+hl.bind(MainMod .. " + M",         hl.dsp.exec_cmd(dms("processlist toggle")))
+hl.bind(MainMod .. " + I",         hl.dsp.exec_cmd(dms("settings toggle")))
+hl.bind(MainMod .. " + V",         hl.dsp.exec_cmd(dms("clipboard toggle")))
+hl.bind(MainMod .. " + CTRL + P",  hl.dsp.exec_cmd(dms("notepad toggle")))
+hl.bind(MainMod .. " + CTRL + C",  hl.dsp.exec_cmd(dms("control-center toggle")))
+hl.bind(MainMod .. " + N",         hl.dsp.exec_cmd(dms("notifications toggle")))
+hl.bind(MainMod .. " + SHIFT + N", hl.dsp.exec_cmd(dms("night toggle")))
+hl.bind(MainMod .. " + CTRL + B",  hl.dsp.exec_cmd(dms("bar toggle")))
+hl.bind(MainMod .. " + CTRL + Q",  hl.dsp.exec_cmd(Lock))
 
-hl.bind(mainMod .. " + C",         hl.dsp.window.close())
+hl.bind(MainMod .. " + C",         hl.dsp.window.close())
 hl.bind("ALT + F4",                hl.dsp.window.kill())
-hl.bind(mainMod .. " + F",         hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + CTRL + F",  hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(mainMod .. " + F4",        hl.dsp.exit())
-hl.bind(mainMod .. " + right",     hl.dsp.window.resize({ x = 10,  y = 0,   relative = true }),   { repeating = true })
-hl.bind(mainMod .. " + left",      hl.dsp.window.resize({ x = -10, y = 0,   relative = true }),   { repeating = true })
-hl.bind(mainMod .. " + up",        hl.dsp.window.resize({ x = 0,   y = -10, relative = true }),   { repeating = true })
-hl.bind(mainMod .. " + down",      hl.dsp.window.resize({ x = 0,   y = 10,  relative = true }),   { repeating = true })
+hl.bind(MainMod .. " + F",         hl.dsp.window.float({ action = "toggle" }))
+hl.bind(MainMod .. " + CTRL + F",  hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(MainMod .. " + F4",        hl.dsp.exit())
+hl.bind(MainMod .. " + right",     hl.dsp.window.resize({ x = 10,  y = 0,   relative = true }),   { repeating = true })
+hl.bind(MainMod .. " + left",      hl.dsp.window.resize({ x = -10, y = 0,   relative = true }),   { repeating = true })
+hl.bind(MainMod .. " + up",        hl.dsp.window.resize({ x = 0,   y = -10, relative = true }),   { repeating = true })
+hl.bind(MainMod .. " + down",      hl.dsp.window.resize({ x = 0,   y = 10,  relative = true }),   { repeating = true })
 
 -- Binds :: Window & Navigation
-hl.bind(mainMod .. " + H",                    hl.dsp.focus({ direction = "l" }))
-hl.bind(mainMod .. " + L",                    hl.dsp.focus({ direction = "r" }))
-hl.bind(mainMod .. " + K",                    hl.dsp.focus({ direction = "u" }))
-hl.bind(mainMod .. " + J",                    hl.dsp.focus({ direction = "d" }))
-hl.bind(mainMod .. " + comma",                hl.dsp.focus({ monitor = "-1" }))
-hl.bind(mainMod .. " + period",               hl.dsp.focus({ monitor = "+1" }))
-hl.bind(mainMod .. " + SHIFT + H",            hl.dsp.window.move({ direction = "l" }))
-hl.bind(mainMod .. " + SHIFT + L",            hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + SHIFT + K",            hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + SHIFT + J",            hl.dsp.window.move({ direction = "d" }))
-hl.bind(mainMod .. " + SHIFT + comma",        hl.dsp.workspace.move({ monitor = "-1" }))
-hl.bind(mainMod .. " + SHIFT + period",       hl.dsp.workspace.move({ monitor = "+1" }))
-hl.bind(mainMod .. " + mouse:272",            hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273",            hl.dsp.window.resize(), { mouse = true })
+hl.bind(MainMod .. " + H",                    hl.dsp.focus({ direction = "l" }))
+hl.bind(MainMod .. " + L",                    hl.dsp.focus({ direction = "r" }))
+hl.bind(MainMod .. " + K",                    hl.dsp.focus({ direction = "u" }))
+hl.bind(MainMod .. " + J",                    hl.dsp.focus({ direction = "d" }))
+hl.bind(MainMod .. " + comma",                hl.dsp.focus({ monitor = "-1" }))
+hl.bind(MainMod .. " + period",               hl.dsp.focus({ monitor = "+1" }))
+hl.bind(MainMod .. " + SHIFT + H",            hl.dsp.window.move({ direction = "l" }))
+hl.bind(MainMod .. " + SHIFT + L",            hl.dsp.window.move({ direction = "r" }))
+hl.bind(MainMod .. " + SHIFT + K",            hl.dsp.window.move({ direction = "u" }))
+hl.bind(MainMod .. " + SHIFT + J",            hl.dsp.window.move({ direction = "d" }))
+hl.bind(MainMod .. " + SHIFT + comma",        hl.dsp.workspace.move({ monitor = "-1" }))
+hl.bind(MainMod .. " + SHIFT + period",       hl.dsp.workspace.move({ monitor = "+1" }))
+hl.bind(MainMod .. " + mouse:272",            hl.dsp.window.drag(),   { mouse = true })
+hl.bind(MainMod .. " + mouse:273",            hl.dsp.window.resize(), { mouse = true })
 
 -- Binds :: Workspace
-hl.bind(mainMod .. " + 0",                    hl.dsp.focus({ workspace = "name:extra" }))
-hl.bind(mainMod .. " + SHIFT + 0",            hl.dsp.window.move({ workspace = "name:extra" }))
+hl.bind(MainMod .. " + 0",                    hl.dsp.focus({ workspace = "name:extra" }))
+hl.bind(MainMod .. " + SHIFT + 0",            hl.dsp.window.move({ workspace = "name:extra" }))
 hl.bind("ALT + SHIFT + 0",                    hl.dsp.window.move({ workspace = "name:extra", follow = false }))
-hl.bind(mainMod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
-hl.bind(mainMod .. " + CTRL + SHIFT + left",  hl.dsp.window.move({ workspace = "-1" }))
+hl.bind(MainMod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
+hl.bind(MainMod .. " + CTRL + SHIFT + left",  hl.dsp.window.move({ workspace = "-1" }))
 hl.bind("ALT + CTRL + SHIFT + right",         hl.dsp.window.move({ workspace = "+1", follow = false }))
 hl.bind("ALT + CTRL + SHIFT + left",          hl.dsp.window.move({ workspace = "-1", follow = false }))
 
-hl.bind(mainMod .. " + mouse_down",           hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",             hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(mainMod .. " + Tab",                  hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + SHIFT + Tab",          hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(MainMod .. " + mouse_down",           hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(MainMod .. " + mouse_up",             hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(MainMod .. " + Tab",                  hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(MainMod .. " + SHIFT + Tab",          hl.dsp.focus({ workspace = "e-1" }))
 
-hl.bind(mainMod .. " + CTRL + right",         hl.dsp.focus({ workspace = "+1" }))
-hl.bind(mainMod .. " + CTRL + left",          hl.dsp.focus({ workspace = "-1" }))
+hl.bind(MainMod .. " + CTRL + right",         hl.dsp.focus({ workspace = "+1" }))
+hl.bind(MainMod .. " + CTRL + left",          hl.dsp.focus({ workspace = "-1" }))
 
 for i=1, 9 do
-  hl.bind(mainMod .. " + " .. i,              hl.dsp.focus({ workspace = i }))
-  hl.bind(mainMod .. " + SHIFT + " .. i,      hl.dsp.window.move({ workspace = i }))
+  hl.bind(MainMod .. " + " .. i,              hl.dsp.focus({ workspace = i }))
+  hl.bind(MainMod .. " + SHIFT + " .. i,      hl.dsp.window.move({ workspace = i }))
   hl.bind("ALT + SHIFT + " .. i,              hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
@@ -100,9 +100,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(dms("brightness decrement 5 bac
 local gestures = {
   { fingers = 3, mods = "",
     direction = "horizontal", action = "workspace" },
-  { fingers = 3, mods = mainMod,
+  { fingers = 3, mods = MainMod,
     direction = "horizontal", action = "scroll_move"},
-  { fingers = 2, mods = mainMod,
+  { fingers = 2, mods = MainMod,
     direction = "pinch", action = "cursor_zoom",
       zoom_level = 1, mode = "live" },
 }
@@ -112,7 +112,7 @@ for _, g in ipairs(gestures) do
 end
 
 -- Binds :: Submaps
-hl.bind(mainMod .. " + R",  hl.dsp.submap("resize"))
+hl.bind(MainMod .. " + R",  hl.dsp.submap("resize"))
 hl.define_submap("resize", function()
   local resize_binds = {
     { keys = { "left",  "H" }, x = -10, y =   0 },
@@ -129,7 +129,7 @@ hl.define_submap("resize", function()
   hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
-hl.bind(mainMod .. " + B", hl.dsp.submap("browser"))
+hl.bind(MainMod .. " + B", hl.dsp.submap("browser"))
 hl.define_submap("browser", function()
   local program_binds = {
     { key = "B", cmd = "brave" },
@@ -143,7 +143,7 @@ hl.define_submap("browser", function()
   hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
-hl.bind(mainMod .. "+ SHIFT + V", hl.dsp.submap("video"))
+hl.bind(MainMod .. "+ SHIFT + V", hl.dsp.submap("video"))
 hl.define_submap("video", function()
   local program_binds = {
     { key = "O", cmd = "obs" },

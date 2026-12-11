@@ -1,8 +1,9 @@
 local float_classes = {
   "^(.*Emulator.*)$", "^(.*desktop-portal.*)$", "^(com.danklinux.dms)$",
+  "^(dev.duxlabs.shell)$", "^(yad|YAD)$",
   "^(polkit.*agent.*)$", "^(praat)$", "^(network)$", "^(nm-)$", "^(Network)$",
   "^(Rofi)$",  "^(Gimp)$", "^(thunar)$", "^(Nautilus)$",
-  "^(LmDev-.*)$", "^(notification)$", "^(Genymotion Player)$", "^(launcher)$",
+  "^(dev.ptrtoliam.*)$", "^(notification)$", "^(Genymotion Player)$", "^(launcher)$",
   "^(Ark-Vcs)$",
 }
 local workspace_rules = {
@@ -24,6 +25,19 @@ local focus_inhibits = {
  "^(mpv)$", "^(firefox)$", "^(floorp)$", "^(spotify)$",
  "^(Emacs|emacs)$", "^(brave-browser)$", "^(Discord|dicord)$",
 }
+
+local bar_enables = {
+  "dev.ptrtoliam.*",
+}
+
+if Hyprbars then
+  -- Bars only on these classes (everything else gets nobar)
+  hl.window_rule({
+    match = { class = "negative:^".. table.concat(bar_enables, "|").. "$" },
+    -- the effect name hyprbars registers
+    ["hyprbars:no_bar"] = "true",
+  })
+end
 
 hl.window_rule({
   match = { class = "steam", title = "^(Friends List)$"},

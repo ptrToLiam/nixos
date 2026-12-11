@@ -11,6 +11,7 @@
   # BEGIN PER-HOST PACKAGES
   users.users.liamm.packages = with pkgs; [
     android-studio
+    dosbox
     praat
   ];
 }

@@ -11,6 +11,7 @@
     ark
     audacity
     bibata-cursors
+    blender
     brave
     btop
     diff-so-fancy
@@ -21,7 +22,7 @@
     fastfetch
     feh
     ffmpeg
-    floorp-bin
+    # floorp-bin
     focus
     fred
     fzf
@@ -40,6 +41,7 @@
     mupdf
     nwg-displays
     nwg-look
+    obsidian
     openvpn
     prismlauncher
     tela-icon-theme
