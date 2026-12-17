@@ -32,7 +32,6 @@
     kernelPackages = pkgs.linuxPackages_latest;
   };
 
-
   services = {
     thermald.enable = true;
     power-profiles-daemon.enable = false;

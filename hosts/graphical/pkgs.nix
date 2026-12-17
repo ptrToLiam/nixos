@@ -44,6 +44,7 @@
     obsidian
     openvpn
     prismlauncher
+    proton-vpn
     tela-icon-theme
     tela-circle-icon-theme
     texliveFull

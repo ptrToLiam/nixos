@@ -180,7 +180,10 @@
       ],
       "centerWidgets": [
         "music",
-        "clock",
+        {
+          "id": "clock",
+          "enabled": true
+        },
         "weather"
       ],
       "rightWidgets": [
@@ -308,5 +311,8 @@
     "hyprland"
   ],
   "wellbeingAppLimits": {},
-  "wellbeingEnabled": true
+  "wellbeingEnabled": true,
+  "showWeekNumber": false,
+  "calendarBackend": "auto",
+  "matugenSmartMode": true
 }
