@@ -12,7 +12,7 @@
   users.users.liamm.packages = with pkgs; [
     android-studio
     krita
-    nvtopPackages.nvidia
+    nvtop
     paper-icon-theme
   ];
 }

@@ -232,9 +232,8 @@
       "trigger": "?"
     }
   },
-  "configVersion": 41,
+  "configVersion": 51,
   "radiusStrength": 31,
-  "animationDuration": 275,
   "dockConfigs": [
     {
       "id": "dock",
@@ -246,6 +245,7 @@
       "showOnLastDisplay": true,
       "position": 2,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
@@ -259,10 +259,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -314,5 +316,7 @@
   "wellbeingEnabled": true,
   "showWeekNumber": false,
   "calendarBackend": "auto",
-  "matugenSmartMode": true
+  "matugenSmartMode": true,
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }

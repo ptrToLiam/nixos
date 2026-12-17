@@ -1,4 +1,4 @@
-[25]  # Version number. Do not delete.
+[28]  # Version number. Do not delete.
 
 [[workspace]]
 # These directories and files will be scanned when a workspace is opened so that search etc. works.
@@ -105,6 +105,9 @@ show_pane_numbers:                               false
 show_tab_characters_in_selection:                true
 line_endings:                                    preserve  # options: lf, crlf, preserve
 
+# Added after migration to version [28]
+search_max_results:                              4000  # maximum number of workspace search results
+
 # NOTE: some settings can be specified for a subset of files, based on their language or a wildcard,
 # for example:
 # [file: <wildcard1>, <wildcard2>, ...]
@@ -174,7 +177,7 @@ Ctrl-Alt-Q                  quit
 
 Ctrl-D                      select_word_or_create_another_cursor
 Ctrl-R                      revert_select_word_or_create_another_cursor
-Ctrl-Shift-R                reload_from_disk
+Ctrl-Shift-R                reload_file_from_disk
 Ctrl-Y                      move_selection_to_next_word
 Ctrl-Shift-A                select_all_occurrences
 
@@ -320,7 +323,7 @@ Ctrl-Alt-P                  switch_to_project
 
 Ctrl-F                      search_in_buffer
 Alt-F                       search_in_buffer_dropdown_mode
-Ctrl-Shift-F                search_in_project
+Ctrl-Shift-F                search_in_workspace
 
 Ctrl-P                      open_file_by_name
 Ctrl-O                      navigate_to_file
@@ -350,7 +353,7 @@ Escape                      escape  # combines close_dialog and remove_additiona
 
 Ctrl-Shift-E                toggle_expand
 
-Ctrl-B                      toggle_build_panel
+Ctrl-B                      build_toggle_build_panel
 
 F11                         toggle_fullscreen
 
@@ -396,11 +399,11 @@ Ctrl-Delete                 delete_right_by_character_type_fast
 Ctrl-W                      delete_left_through_word
 Ctrl-Shift-W                delete_right_through_word
 
-Ctrl-=                      increase_font_size
-Ctrl-Plus                   increase_font_size
-Ctrl-Minus                  decrease_font_size
-Ctrl-0                      reset_font_size_to_default
-Ctrl-MouseMiddle            reset_font_size_to_default
+Ctrl-=                      zoom_in
+Ctrl-Plus                   zoom_in
+Ctrl-Minus                  zoom_out
+Ctrl-0                      reset_zoom
+Ctrl-MouseMiddle            reset_zoom
 
 F8                          go_to_next_build_error
 Ctrl-F8                     go_to_next_build_error_in_side_pane
